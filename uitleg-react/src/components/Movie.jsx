@@ -1,6 +1,3 @@
-
-
-
 const Movie = ({title, author}) => {
     return ( 
         <section className="movie-card">
