@@ -1,5 +1,11 @@
 import { useState } from 'react'
 import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router';
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Navigation from './pages/Navigation';
+import NoPage from './pages/NoPage';
 
 import BookList from './components/BookList'
 import Header from './components/Header'
@@ -15,14 +21,17 @@ function App() {
 
 
   return (
-    <Layout>
-      <Header/>
-      <BookList/>
-    </Layout>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigation />}>
+          <Route index element={<Home />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="about" element={<About />} />
+          <Route path="*" element={<NoPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 };
-
-
-
 
 export default App
